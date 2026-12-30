@@ -1,0 +1,19 @@
+# Xcode / build
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcresult
+
+# Debug screenshots and verification artifacts
+results/
+
+# SwiftPM
+.swiftpm/
+
+# Signing / secrets
+*.p12
+*.mobileprovision
+
+# macOS
+.DS_Store

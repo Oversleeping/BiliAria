@@ -1,0 +1,85 @@
+name: BiliAria
+options:
+  bundleIdPrefix: com.elsterlee
+  deploymentTarget:
+    iOS: "27.0"
+  xcodeVersion: "27.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+  configs:
+    Debug:
+      ENABLE_TESTABILITY: YES
+targets:
+  BiliAria:
+    type: application
+    platform: iOS
+    sources:
+      - path: BiliAria
+    info:
+      path: BiliAria/Info.plist
+      properties:
+        CFBundleDisplayName: BiliAria
+        NSPhotoLibraryAddUsageDescription: 用于将动态原图保存到相册
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations: {}
+    settings:
+      base:
+        PRODUCT_NAME: "$(TARGET_NAME)"
+        PRODUCT_BUNDLE_IDENTIFIER: com.elsterlee.BiliAria
+        DEFINES_MODULE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: VDK6H4R4RV
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+  BiliAriaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: BiliAriaTests
+    dependencies:
+      - target: BiliAria
+    settings:
+      base:
+        PRODUCT_NAME: "$(TARGET_NAME)"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: VDK6H4R4RV
+  BiliAriaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: BiliAriaUITests
+    dependencies:
+      - target: BiliAria
+    settings:
+      base:
+        PRODUCT_NAME: BiliAriaUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: BiliAria
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: VDK6H4R4RV
+schemes:
+  BiliAria:
+    build:
+      targets:
+        BiliAria: all
+        BiliAriaTests: [test]
+        BiliAriaUITests: [test]
+    test:
+      targets:
+        - BiliAriaTests
+        - BiliAriaUITests
+    run:
+      config: Debug
